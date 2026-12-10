@@ -1,0 +1,20 @@
+[submodule "social"]
+	path = social
+	url = git@github.com:caobo171/crossocial.git
+	branch = master
+[submodule "seo"]
+	path = seo
+	url = git@github.com:caobo171/crosseo.git
+	branch = main
+[submodule "email"]
+	path = email
+	url = git@github.com:caobo171/plunk.git
+	branch = next
+[submodule "mailcheap"]
+	path = mailcheap
+	url = git@github.com:caobo171/mailcheap.git
+	branch = main
+[submodule "addons/care"]
+	path = addons/care
+	url = git@github.com:caobo171/chatwoot.git
+	branch = develop
