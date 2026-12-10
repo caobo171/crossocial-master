@@ -1,0 +1,52 @@
+/* Tailwind v4 layer for the Crossocial tokens. Import after
+   crossocial-tokens.css and after `@import 'tailwindcss'`. */
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-ink-300: var(--ink-300);
+  --color-ink-200: var(--ink-200);
+  --color-ink-100: var(--ink-100);
+  --color-ink-50: var(--ink-50);
+
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+
+  --color-destructive-50: var(--destructive-50);
+  --color-destructive-100: var(--destructive-100);
+  --color-destructive-500: var(--destructive-500);
+  --color-destructive-600: var(--destructive-600);
+  --color-destructive-700: var(--destructive-700);
+
+  --color-surface-page: var(--surface-page);
+  --color-surface-input: var(--surface-input);
+
+  --radius-btn: var(--radius-btn);
+  --radius-chip: var(--radius-chip);
+  --radius-card: var(--radius-card);
+
+  --font-weight-420: 420;
+  --font-weight-440: 440;
+  --font-weight-460: 460;
+  --font-weight-520: 520;
+  --font-weight-620: 620;
+}
+
+/* Chatwoot's named text styles. */
+@utility text-body-main { font-size: 0.875rem; font-weight: 420; letter-spacing: -0.28px; line-height: 21px; }
+@utility text-body-para { font-size: 0.875rem; font-weight: 420; letter-spacing: -0.21px; line-height: 21px; }
+@utility text-heading-1 { font-size: 1.125rem; font-weight: 520; letter-spacing: -0.27px; line-height: 24px; }
+@utility text-heading-2 { font-size: 1rem; font-weight: 500; letter-spacing: -0.27px; line-height: 24px; }
+@utility text-heading-3 { font-size: 0.875rem; font-weight: 500; letter-spacing: -0.27px; line-height: 21px; }
+@utility text-label { font-size: 0.875rem; font-weight: 500; line-height: 21px; }
+@utility text-label-small { font-size: 0.75rem; font-weight: 440; letter-spacing: -0.24px; line-height: 16px; }
+@utility text-button { font-size: 0.875rem; font-weight: 460; letter-spacing: -0.28px; line-height: 21px; }
+@utility text-button-small { font-size: 0.75rem; font-weight: 440; letter-spacing: -0.24px; line-height: 18px; }

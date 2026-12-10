@@ -10,8 +10,8 @@
 	path = email
 	url = git@github.com:caobo171/plunk.git
 	branch = next
-[submodule "mailcheap"]
-	path = mailcheap
+[submodule "newsletter"]
+	path = newsletter
 	url = git@github.com:caobo171/mailcheap.git
 	branch = main
 [submodule "addons/care"]

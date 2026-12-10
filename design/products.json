@@ -1,0 +1,10 @@
+{
+  "suite": "Crossocial",
+  "products": [
+    { "id": "social", "label": "Social", "description": "Schedule and publish posts", "url": "https://app.crossocial.com", "addon": false },
+    { "id": "seo", "label": "SEO", "description": "Keywords, rankings, AI visibility", "url": "https://seo.crossocial.com", "addon": false },
+    { "id": "email", "label": "Email", "description": "Transactional email and campaigns", "url": "https://plunk.crossocial.com", "addon": false },
+    { "id": "newsletter", "label": "Newsletter", "description": "Newsletters, pay per email sent", "url": "https://mailcheap.ai", "addon": false },
+    { "id": "care", "label": "Care", "description": "Customer conversations in one inbox", "url": "https://chat.crossocial.com", "addon": true }
+  ]
+}
