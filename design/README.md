@@ -8,9 +8,12 @@ behind each token); this folder is now the source, and each app holds a copy.
 design/
 ├── src/foundation.css     tokens (light + dark), framework-agnostic
 ├── src/tailwind.css       Tailwind v4 @theme mapping + Chatwoot text styles
+├── src/docs.css           the public docs layout (plain CSS, no Tailwind)
+├── docs-layout.html       the docs layout's reference markup
 ├── dist/                  built output: copy these into apps
 │   ├── crossocial-tokens.css    Radix scales inlined + foundation
 │   ├── crossocial-tailwind.css
+│   ├── crossocial-docs.css
 │   └── products.json
 ├── brand/crossocial-mark.svg
 ├── react/CrossocialBrand.tsx    sidebar lockup + product switcher
@@ -60,6 +63,34 @@ toolbar icons, `red` for destructive. Inputs: 40px, 8px radius,
 `--surface-input` fill, `--ink-200` outline, `--primary-600` on focus, 3px
 `--ring-focus` halo.
 
+## Docs pages (same in every product)
+
+Each product's public `/docs` is the app shell with the docs as its content, so
+the docs look like the app and like each other. `docs-layout.html` is the
+markup, `dist/crossocial-docs.css` the styles (plain CSS on the tokens, scoped
+under `.cx-docs`, so Rails and Vue use it as easily as React). Every app renders
+that structure and those class names, with its own text:
+
+| Part | Spec |
+|---|---|
+| Sidebar | the shell sidebar: brand block (mark, "Crossocial", "<Product> docs"), a "Docs" group listing the product's docs pages with the current one's `##` sections under it, then "Crossocial suite" linking the other products' `/docs` (Care tagged Add-on) |
+| Header | sticky shell header: page title and one-line subtitle; Blog and Markdown as slate buttons, one primary (Sign in) |
+| Content | eyebrow "Docs", one h1, a lead, a meta line (updated date, Markdown link), then the rendered Markdown in `.cx-prose` |
+| Mobile | a 56px top bar with the lockup; the same sidebar opens as a `<details>` drawer, no JavaScript |
+| Theme | light, whatever the app's own theme |
+
+The text stays one Markdown source per product, served as is at `/docs.md`.
+
+Docs layout, per app:
+
+| App | Layout | CSS copy |
+|---|---|---|
+| social | `apps/web/components/docs/docs-layout.tsx` (route `app/docs/`) | `apps/web/app/crossocial/crossocial-docs.css` |
+| seo | `src/client/features/docs/DocsLayout.tsx` (route `src/routes/docs.index.tsx`) | `src/client/styles/crossocial/crossocial-docs.css` |
+| email | `apps/web/src/components/docs/DocsLayout.tsx` (page `pages/docs.tsx`) | `apps/web/src/styles/crossocial/crossocial-docs.css` |
+| newsletter | `app/(site)/docs/layout.js` | `app/crossocial/crossocial-docs.css` |
+| care | `app/views/layouts/docs.html.erb` + `app/views/docs/_nav.html.erb` | `public/crossocial/` (tokens too, served as static files) |
+
 ## The brand block and switcher
 
 Every product shows the same lockup in the same place and size: its mark
@@ -77,6 +108,8 @@ Favicon and touch icon: the product's own icon, so each browser tab says which
 product it is while the shared X shape keeps them one family.
 
 ## Where each app keeps its copy
+
+`crossocial-docs.css` sits next to each app's tokens copy; see "Docs layout, per app" above.
 
 | App | Tokens + Tailwind | Brand component | Page header | Mark |
 |---|---|---|---|---|

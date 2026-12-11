@@ -30,5 +30,6 @@ const foundation = readFileSync(join(root, 'src/foundation.css'), 'utf8');
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/crossocial-tokens.css'), `${header}${scales}\n${foundation}`);
 writeFileSync(join(root, 'dist/crossocial-tailwind.css'), header + readFileSync(join(root, 'src/tailwind.css'), 'utf8'));
+writeFileSync(join(root, 'dist/crossocial-docs.css'), header + readFileSync(join(root, 'src/docs.css'), 'utf8'));
 copyFileSync(join(root, 'products.json'), join(root, 'dist/products.json'));
 console.log('design/dist built from', files.length, 'Radix files');

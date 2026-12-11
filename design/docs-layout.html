@@ -1,0 +1,121 @@
+<!doctype html>
+<!--
+  Crossocial docs layout: the reference markup. Every product's /docs renders
+  exactly this structure and these class names (React, Next, Vue or ERB), with
+  design/dist/crossocial-docs.css on top of crossocial-tokens.css. Only the
+  values in {braces} change per product and page. Open this file in a browser
+  to see it; it loads the built CSS from ./dist.
+
+  Rules:
+  - Light theme on public docs: no `dark` class on <html>.
+  - Sidebar nav: the "Docs" group lists the product's docs pages; the current
+    page carries aria-current="page" and lists its own ## sections under it
+    (one level, anchors). A one-page product lists its sections directly.
+  - "Crossocial suite" lists the other four products' /docs, Care tagged Add-on.
+  - The sidebar appears twice: once as the desktop <aside>, once inside the
+    mobile <details> drawer. Same content in both.
+  - Header: the page title and a one-line subtitle; actions on the right:
+    Blog and Markdown as slate buttons (hidden on mobile), then one primary
+    (Sign in, or Open {Product} when signed in).
+  - Content: eyebrow "Docs", one h1, a lead paragraph, a meta line, then the
+    rendered Markdown inside .cx-prose. Every h2 has an id matching its nav anchor.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{Page title} | Crossocial {Product}</title>
+    <link rel="stylesheet" href="dist/crossocial-tokens.css" />
+    <link rel="stylesheet" href="dist/crossocial-docs.css" />
+    <style>body { margin: 0; }</style>
+  </head>
+  <body>
+    <div class="cx-docs">
+      <aside class="cx-docs-sidebar" aria-label="Docs">
+        <a class="cx-docs-brand" href="/docs">
+          <img src="brand/crossocial-mark.svg" alt="" width="30" height="30" />
+          <span class="cx-docs-brand-text">
+            <span class="cx-docs-brand-name">Crossocial</span>
+            <span class="cx-docs-brand-product">{Product} docs</span>
+          </span>
+        </a>
+        <nav class="cx-docs-nav">
+          <div class="cx-docs-nav-label">Docs</div>
+          <ul>
+            <li>
+              <a href="/docs" aria-current="page">{Current page}</a>
+              <ul>
+                <li><a href="#get-started">Get started</a></li>
+                <li><a href="#connect-channels">Connect channels</a></li>
+                <li><a href="#api">API</a></li>
+              </ul>
+            </li>
+            <li><a href="/docs/api">{Another page}</a></li>
+          </ul>
+          <div class="cx-docs-suite">
+            <div class="cx-docs-nav-label">Crossocial suite</div>
+            <ul>
+              <li><a href="https://crossocial.com/docs">Social</a></li>
+              <li><a href="https://seo.crossocial.com/docs">SEO</a></li>
+              <li><a href="https://email.crossocial.com/docs">Email</a></li>
+              <li><a href="https://newsletter.crossocial.com/docs">Newsletter</a></li>
+              <li><a href="https://chat.crossocial.com/docs">Care <span class="cx-docs-tag">Add-on</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="cx-docs-main">
+        <details class="cx-docs-topbar">
+          <summary>
+            <span class="cx-docs-brand">
+              <img src="brand/crossocial-mark.svg" alt="" width="30" height="30" />
+              <span class="cx-docs-brand-text">
+                <span class="cx-docs-brand-name">Crossocial</span>
+                <span class="cx-docs-brand-product">{Product} docs</span>
+              </span>
+            </span>
+            <span class="cx-docs-btn">Menu</span>
+          </summary>
+          <aside class="cx-docs-sidebar" aria-label="Docs">
+            <!-- the same <nav class="cx-docs-nav"> as above -->
+          </aside>
+        </details>
+
+        <header class="cx-docs-header">
+          <div class="cx-docs-header-title">
+            <strong>{Page title}</strong>
+            <span>{One-line subtitle}</span>
+          </div>
+          <div class="cx-docs-header-actions">
+            <a class="cx-docs-btn" href="/blog">Blog</a>
+            <a class="cx-docs-btn" href="/docs.md">Markdown</a>
+            <a class="cx-docs-btn cx-docs-btn-primary" href="{sign-in url}">Sign in</a>
+          </div>
+        </header>
+
+        <main class="cx-docs-content">
+          <p class="cx-docs-eyebrow">Docs</p>
+          <h1>Crossocial {Product} docs</h1>
+          <p class="cx-docs-lead">{What the product does, and what these pages cover.}</p>
+          <p class="cx-docs-meta">Updated {date} · <a href="/docs.md">Read as Markdown</a></p>
+          <article class="cx-prose">
+            <h2 id="get-started">Get started</h2>
+            <p>Rendered Markdown goes here: paragraphs, <a href="#">links</a>, <code>code</code> and lists.</p>
+            <ol>
+              <li>Create an account.</li>
+              <li>Connect a channel.</li>
+            </ol>
+            <h2 id="connect-channels">Connect channels</h2>
+            <table>
+              <thead><tr><th>Channel</th><th>How</th></tr></thead>
+              <tbody><tr><td>Website</td><td>Paste the script.</td></tr></tbody>
+            </table>
+            <h2 id="api">API</h2>
+            <pre><code>curl https://example.crossocial.com/api -H "Authorization: Bearer $KEY"</code></pre>
+          </article>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
