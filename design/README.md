@@ -88,7 +88,7 @@ Docs layout, per app:
 | social | `apps/web/components/docs/docs-layout.tsx` (route `app/docs/`) | `apps/web/app/crossocial/crossocial-docs.css` |
 | seo | `src/client/features/docs/DocsLayout.tsx` (route `src/routes/docs.index.tsx`) | `src/client/styles/crossocial/crossocial-docs.css` |
 | email | `apps/web/src/components/docs/DocsLayout.tsx` (page `pages/docs.tsx`) | `apps/web/src/styles/crossocial/crossocial-docs.css` |
-| newsletter | `app/(site)/docs/layout.js` | `app/crossocial/crossocial-docs.css` |
+| newsletter | `app/(docs)/docs/layout.js` (route group, same URLs) | `app/crossocial/crossocial-docs.css` |
 | care | `app/views/layouts/docs.html.erb` + `app/views/docs/_nav.html.erb` | `public/crossocial/` (tokens too, served as static files) |
 
 ## The brand block and switcher
