@@ -11,8 +11,11 @@
 //   ico          16, 32 and 48 px white squares
 // The PNG size comes from the file being replaced. Files that hold a wordmark (horizontal
 // lockups) are left alone: they are not squares and are listed under SKIPPED below.
+//
+// Each app also gets every product's mark as brand/apps/<id>.svg in its public folder, for the
+// suite switcher, which shows each product with its own icon.
 import { createRequire } from 'node:module';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -180,4 +183,22 @@ for (const [id, { repo, files }] of Object.entries(TARGETS)) {
     console.log(`${dryRun ? 'would write' : 'wrote'} ${repo}/${file} (${kind})`);
   }
 }
+// The public folder of each app, where the switcher reads /brand/apps/<id>.svg.
+const PUBLIC_DIRS = {
+  social: 'social/apps/web/public',
+  seo: 'seo/src/public',
+  email: 'email/apps/web/public',
+  newsletter: 'newsletter/public',
+  care: 'addons/care/public',
+};
+for (const dir of Object.values(PUBLIC_DIRS)) {
+  const out = join(suite, dir, 'brand/apps');
+  if (!dryRun) mkdirSync(out, { recursive: true });
+  for (const id of Object.keys(TARGETS)) {
+    if (!dryRun) writeFileSync(join(out, `${id}.svg`), readFileSync(join(root, 'brand/apps', id, 'mark.svg')));
+    written++;
+  }
+  console.log(`${dryRun ? 'would write' : 'wrote'} ${dir}/brand/apps/{${Object.keys(TARGETS).join(',')}}.svg`);
+}
+
 console.log(`\n${written} files${dryRun ? ' to write' : ' written'}. Left alone:\n  ${SKIPPED.join('\n  ')}`);

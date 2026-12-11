@@ -4,7 +4,7 @@
 // Copy this file into an app (see design/README.md, "Applying to an app").
 // It depends on React only. Styling is Tailwind with arbitrary values that
 // read the foundation CSS variables, so it renders the same whatever an app's
-// own Tailwind theme calls things. The mark is expected at /brand/crossocial-mark.svg.
+// own Tailwind theme calls things. The marks are expected at /brand/crossocial-mark.svg (this app) and /brand/apps/<id>.svg (each product).
 //
 // Keep every copy identical apart from the import of PRODUCTS and the mark
 // path: the point is that the five products look like one family.
@@ -23,7 +23,10 @@ export const PRODUCTS: Array<{ id: ProductId; label: string; description: string
   { id: 'care', label: 'Care', description: 'Customer conversations in one inbox', url: 'https://chat.crossocial.com', addon: true },
 ];
 
-const MARK = '/brand/crossocial-mark.svg';
+// The ?v= query makes browsers fetch the files again when the icons change: bump it with them.
+const MARK = '/brand/crossocial-mark.svg?v=2';
+// Each product's own icon, for its row in the switcher.
+const productMark = (id: string) => `/brand/apps/${id}.svg?v=2`;
 
 /** Mark (30px) + "Crossocial" (16px, 800) + product name (11.5px, muted). */
 export function CrossocialLockup({ product, compact = false }: { product: ProductId; compact?: boolean }) {
@@ -101,7 +104,7 @@ export function CrossocialBrand({ product, compact = false, className = '' }: { 
                 className={`flex items-center gap-2.5 rounded-[8px] px-2 py-2 no-underline ${active ? 'bg-[var(--primary-50)]' : 'hover:bg-[var(--ink-50)]'}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- static asset */}
-                <img src={MARK} alt="" width={22} height={22} className="size-[22px] flex-none" />
+                <img src={productMark(p.id)} alt="" width={22} height={22} className="size-[22px] flex-none" />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className={`flex items-center gap-1.5 text-[13px] leading-[17px] font-semibold ${active ? 'text-[var(--primary-700)]' : 'text-[var(--ink-900)]'}`}>
                     {p.label}

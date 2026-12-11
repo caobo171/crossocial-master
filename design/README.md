@@ -96,7 +96,9 @@ Docs layout, per app:
 Every product shows the same lockup in the same place and size: its mark
 at 30px, "Crossocial" at 16px / 800, and under it the product name at 11.5px
 in `--ink-500`. The mark is the product's own (see "App icons" below), served
-as `/brand/crossocial-mark.svg` in each app. The product names are the
+as `/brand/crossocial-mark.svg` in each app. In the switcher menu each product row shows that product's own mark,
+from `/brand/apps/<id>.svg`, which every app serves for all five products. The image links carry `?v=2`: bump it
+in every copy when the icons change, or browsers keep showing the old ones for hours. The product names are the
 `label`s in `products.json` (Social, SEO, Email, Newsletter, Care). Former names (OpenSEO, Plunk, MailCheap, Chat Crossocial) stay
 only where a public site or legal text needs them.
 
@@ -147,4 +149,4 @@ places that speak for the whole suite, such as crossocial.com.
 `node design/scripts/apply-app-icons.mjs` copies each product's icon into its repository, over the files that app
 already serves (brand mark, favicons, touch icons, logo PNGs), keeping each file's name and size; `--dry-run` lists
 them first. Wordmark lockups (Social's `crossocial-horizontal.png`, Care's `brand-assets/logo*.svg`) are not
-touched. After changing an icon: `build-icons.mjs`, then `apply-app-icons.mjs`, then commit in each product repo.
+touched. It also writes all five marks to `public/brand/apps/<id>.svg` in every app, for the switcher. After changing an icon: `build-icons.mjs`, then `apply-app-icons.mjs`, then commit in each product repo.
