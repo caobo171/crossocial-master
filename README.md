@@ -40,7 +40,7 @@ Each product deploys on its own. After a deploy, move its pin here
 | SEO | `xuongjoke`, `/srv/open-seo` | `git push xuongjoke main`. The repo's post-receive hook runs `/srv/open-seo/deploy.sh`. Also push `main` to `crosseo` on GitHub. |
 | Email | `xuongjoke`, `/srv/plunk` | `git push xuongjoke next:main`. The hook runs `/srv/plunk/deploy.sh`. Also push `next` to `caobo171` on GitHub. |
 | Newsletter | `xuongjoke`, `/srv/mailcheap` | `git push xuongjoke main`. The hook runs `/srv/mailcheap/deploy.sh`. Also push `main` to `caobo171` on GitHub. |
-| Insights | not deployed yet | See `insights/CROSSOCIAL.md`. It needs Postgres 15+ with pgvector; check the target server's Postgres before deploying. |
+| Insights | `xuongjoke`, `/srv/insights` | Build locally with Bun 1.4.0, upload the bundle to `/srv/insights/releases/<commit>`, point `/srv/insights/app` at it and `systemctl restart insights` (migrations run on start). Steps in `insights/CROSSOCIAL.md`. Push `crossocial` to `caobo171/insights`. |
 | Care | `xuongjoke`, `/srv/chatwoot` | `git push server <branch>`, then as root on the server `/srv/chatwoot/deploy.sh <commit>`. Also push to `fork` on GitHub. The asset build takes a long time. |
 
 Social's deploy needs Node 22. A plain `ssh wele_eu '...'` gets the system
