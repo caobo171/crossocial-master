@@ -20,7 +20,7 @@ export const PRODUCTS: Array<{ id: ProductId; label: string; description: string
   { id: 'seo', label: 'SEO', description: 'Keywords, rankings, AI visibility', url: 'https://seo.crossocial.com', addon: false },
   { id: 'email', label: 'Email', description: 'Transactional email and campaigns', url: 'https://email.crossocial.com', addon: false },
   { id: 'newsletter', label: 'Newsletter', description: 'Newsletters, pay per email sent', url: 'https://newsletter.crossocial.com', addon: false },
-  { id: 'care', label: 'Care', description: 'Customer conversations in one inbox', url: 'https://care.crossocial.com', addon: true },
+  { id: 'care', label: 'Care', description: 'Customer conversations in one inbox', url: 'https://chat.crossocial.com', addon: true },
 ];
 
 const MARK = '/brand/crossocial-mark.svg';
