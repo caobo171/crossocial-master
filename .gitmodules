@@ -18,3 +18,7 @@
 	path = addons/care
 	url = git@github.com:caobo171/chatwoot.git
 	branch = develop
+[submodule "insights"]
+	path = insights
+	url = git@github.com:caobo171/insights.git
+	branch = crossocial

@@ -78,6 +78,15 @@ const TARGETS = {
       'app/apple-icon.png': 'square',
     },
   },
+  insights: {
+    // Quackback's favicon.ico (tab icon on the team's pages) and logo.png (default workspace icon).
+    repo: 'insights/apps/web/public',
+    files: {
+      'brand/crossocial-mark.svg': 'svg',
+      'favicon.ico': 'ico',
+      'logo.png': 'square',
+    },
+  },
   care: {
     repo: 'addons/care/public',
     files: {
@@ -189,6 +198,7 @@ const PUBLIC_DIRS = {
   seo: 'seo/src/public',
   email: 'email/apps/web/public',
   newsletter: 'newsletter/public',
+  insights: 'insights/apps/web/public',
   care: 'addons/care/public',
 };
 for (const dir of Object.values(PUBLIC_DIRS)) {

@@ -10,6 +10,7 @@ repository and deploys on its own; this folder only groups them.
 | `seo/` | Crossocial SEO | SEO research, rank tracking, AI visibility | caobo171/crosseo |
 | `email/` | Crossocial Email | Transactional email, campaigns, automation | caobo171/plunk |
 | `newsletter/` | Crossocial Newsletter | Newsletters, pay per email sent | caobo171/mailcheap |
+| `insights/` | Crossocial Insights | Feedback, roadmap, changelog, help center and the customer widget | caobo171/insights, branch crossocial (fork of QuackbackIO/quackback, AGPL-3.0) |
 | `addons/care/` | Crossocial Care (add-on) | Customer care: conversations, inbox | caobo171/chatwoot |
 
 Customer care is an add-on, not part of the core suite.
@@ -39,6 +40,7 @@ Each product deploys on its own. After a deploy, move its pin here
 | SEO | `xuongjoke`, `/srv/open-seo` | `git push xuongjoke main`. The repo's post-receive hook runs `/srv/open-seo/deploy.sh`. Also push `main` to `crosseo` on GitHub. |
 | Email | `xuongjoke`, `/srv/plunk` | `git push xuongjoke next:main`. The hook runs `/srv/plunk/deploy.sh`. Also push `next` to `caobo171` on GitHub. |
 | Newsletter | `xuongjoke`, `/srv/mailcheap` | `git push xuongjoke main`. The hook runs `/srv/mailcheap/deploy.sh`. Also push `main` to `caobo171` on GitHub. |
+| Insights | not deployed yet | See `insights/CROSSOCIAL.md`. It needs Postgres 15+ with pgvector; check the target server's Postgres before deploying. |
 | Care | `xuongjoke`, `/srv/chatwoot` | `git push server <branch>`, then as root on the server `/srv/chatwoot/deploy.sh <commit>`. Also push to `fork` on GitHub. The asset build takes a long time. |
 
 Social's deploy needs Node 22. A plain `ssh wele_eu '...'` gets the system

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -10 109 109">
+  <defs>
+    <linearGradient id="warm-insights" gradientUnits="userSpaceOnUse" x1="18" y1="80" x2="82" y2="20">
+      <stop offset="0" stop-color="#84CC16"/>
+      <stop offset="0.5" stop-color="#A3E635"/>
+      <stop offset="1" stop-color="#84CC16"/>
+    </linearGradient>
+    <linearGradient id="cool-insights" gradientUnits="userSpaceOnUse" x1="18" y1="20" x2="82" y2="80">
+      <stop offset="0" stop-color="#4433FF"/>
+      <stop offset="0.5" stop-color="#7B3FF0"/>
+      <stop offset="1" stop-color="#4433FF"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="15" stroke-linecap="round">
+    <path d="M18 80 C 44 74, 54 28, 82 20" stroke="url(#warm-insights)"/>
+    <path d="M18 20 C 44 26, 54 72, 82 80" stroke="url(#cool-insights)"/>
+  </g>
+  <circle cx="18" cy="80" r="15" fill="#84CC16"/>
+  <circle cx="18" cy="20" r="15" fill="#4433FF"/>
+  <circle cx="82" cy="80" r="15" fill="#4433FF"/>
+  <circle cx="82" cy="20" r="26" fill="#84CC16"/>
+  <g transform="translate(63.40 1.40) scale(1.55)"><path d="M9 18 H 15 M10 21 H 14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3 A 6.5 6.5 0 0 1 16.5 14.2 C 15.6 15 15 15.8 15 17 H 9 C 9 15.8 8.4 15 7.5 14.2 A 6.5 6.5 0 0 1 12 3 Z" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

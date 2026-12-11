@@ -75,6 +75,7 @@ const COLORS = {
   seo: ['#10B981', '#34D399'],
   email: ['#0EA5E9', '#38BDF8'],
   newsletter: ['#F59E0B', '#FBBF24'],
+  insights: ['#84CC16', '#A3E635'],
   care: ['#EC4899', '#F472B6'],
 };
 
@@ -85,6 +86,7 @@ const SIGNALS = {
   seo: `<circle cx="10.5" cy="10.5" r="6" ${line()}/><path d="M15 15 L 20 20" ${line(3.8)}/>`,
   email: `<rect x="3" y="5.5" width="18" height="13" rx="2.5" ${line()}/><path d="M4.5 7.5 L 12 13 L 19.5 7.5" ${line()}/>`,
   newsletter: `<rect x="5" y="3" width="14" height="18" rx="2.5" ${line()}/><path d="M8.5 8 H 15.5" ${line(3.6)}/><path d="M8.5 12.5 H 15.5 M8.5 16.5 H 12.5" ${line(2.6)}/>`,
+  insights: `<path d="M9 18 H 15 M10 21 H 14" ${line(2.8)}/><path d="M12 3 A 6.5 6.5 0 0 1 16.5 14.2 C 15.6 15 15 15.8 15 17 H 9 C 9 15.8 8.4 15 7.5 14.2 A 6.5 6.5 0 0 1 12 3 Z" ${line()}/>`,
   care: `<path d="M5.5 4.5 H 18.5 A 2.5 2.5 0 0 1 21 7 V 14.5 A 2.5 2.5 0 0 1 18.5 17 H 11 L 6.5 20.5 V 17 H 5.5 A 2.5 2.5 0 0 1 3 14.5 V 7 A 2.5 2.5 0 0 1 5.5 4.5 Z" ${line()}/><circle cx="8" cy="10.75" r="1.7" fill="#fff"/><circle cx="12" cy="10.75" r="1.7" fill="#fff"/><circle cx="16" cy="10.75" r="1.7" fill="#fff"/>`,
 };
 

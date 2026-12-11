@@ -1,7 +1,7 @@
 # Crossocial design system
 
-One look for the five products: Social, SEO, Email, Newsletter and the Care
-add-on. Extracted from `social/` (its `DESIGN_SYSTEM.md` has the reasoning
+One look for the six products: Social, SEO, Email, Newsletter, Insights and the
+Care add-on. Extracted from `social/` (its `DESIGN_SYSTEM.md` has the reasoning
 behind each token); this folder is now the source, and each app holds a copy.
 
 ```
@@ -97,9 +97,9 @@ Every product shows the same lockup in the same place and size: its mark
 at 30px, "Crossocial" at 16px / 800, and under it the product name at 11.5px
 in `--ink-500`. The mark is the product's own (see "App icons" below), served
 as `/brand/crossocial-mark.svg` in each app. In the switcher menu each product row shows that product's own mark,
-from `/brand/apps/<id>.svg`, which every app serves for all five products. The image links carry `?v=2`: bump it
+from `/brand/apps/<id>.svg`, which every app serves for all six products. The image links carry `?v=2`: bump it
 in every copy when the icons change, or browsers keep showing the old ones for hours. The product names are the
-`label`s in `products.json` (Social, SEO, Email, Newsletter, Care). Former names (OpenSEO, Plunk, MailCheap, Chat Crossocial) stay
+`label`s in `products.json` (Social, SEO, Email, Newsletter, Insights, Care). Former names (OpenSEO, Plunk, MailCheap, Chat Crossocial) stay
 only where a public site or legal text needs them.
 
 Clicking the lockup opens the switcher: every product with its one-liner,
@@ -119,6 +119,7 @@ product it is while the shared X shape keeps them one family.
 | seo | `src/client/styles/crossocial/` | `src/client/components/CrossocialBrand.tsx` | `src/client/components/PageHeader.tsx` (rendered into a slot in `AppShell.tsx` so it spans the main column) | `src/public/brand/` |
 | email (Plunk codebase) | `apps/web/src/styles/crossocial/` | `apps/web/src/components/CrossocialBrand.tsx` | `apps/web/src/components/PageHeader.tsx` | `apps/web/public/brand/` |
 | newsletter (MailCheap codebase) | `app/crossocial/` | `components/CrossocialBrand.jsx` | `components/HeaderPage.jsx` (a `::before` bar bleeds it to the edges of `main`, which clips at `overflow-x-clip`) | `public/brand/` |
+| insights (Quackback codebase, TanStack Start) | none yet: it keeps its own shadcn theme, and the brand block uses its theme tokens | `apps/web/src/components/brand/crossocial-brand.tsx` (a port of the React component on the app's DropdownMenu), mounted in `components/admin/admin-sidebar.tsx` | Insights' own page headers | `apps/web/public/brand/` |
 | care (Chatwoot codebase, Vue + Tailwind v3) | brand colour mapped in `theme/colors.js` (iris), no CSS copy: it already runs on Radix and the same typography | `app/javascript/dashboard/components-next/sidebar/CrossocialBrand.vue`, a Vue port of the React component | Chatwoot's own page headers | `public/brand/` |
 
 ## Icons
@@ -140,6 +141,7 @@ suite mark with two changes: the warm curve takes the product's colour, and the 
 | seo | magnifier | `#10B981` / `#34D399` |
 | email | envelope | `#0EA5E9` / `#38BDF8` |
 | newsletter | page | `#F59E0B` / `#FBBF24` |
+| insights | lightbulb | `#84CC16` / `#A3E635` |
 | care | chat bubble | `#EC4899` / `#F472B6` |
 
 Each folder has `mark.svg` (transparent), `icon.svg` (white rounded tile), `icon-{16..1024}.png` and
@@ -149,4 +151,4 @@ places that speak for the whole suite, such as crossocial.com.
 `node design/scripts/apply-app-icons.mjs` copies each product's icon into its repository, over the files that app
 already serves (brand mark, favicons, touch icons, logo PNGs), keeping each file's name and size; `--dry-run` lists
 them first. Wordmark lockups (Social's `crossocial-horizontal.png`, Care's `brand-assets/logo*.svg`) are not
-touched. It also writes all five marks to `public/brand/apps/<id>.svg` in every app, for the switcher. After changing an icon: `build-icons.mjs`, then `apply-app-icons.mjs`, then commit in each product repo.
+touched. It also writes all six marks to `public/brand/apps/<id>.svg` in every app, for the switcher. After changing an icon: `build-icons.mjs`, then `apply-app-icons.mjs`, then commit in each product repo.
