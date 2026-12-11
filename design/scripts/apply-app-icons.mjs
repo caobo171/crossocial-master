@@ -64,13 +64,15 @@ const TARGETS = {
     },
   },
   newsletter: {
-    // Only the app's own brand files: public/favicon.ico and icon-*.png belong to the public
-    // newsletter archive pages, not to the app.
-    repo: 'newsletter/public/brand',
+    // The app's brand files and Next's root icons (the public site). public/favicon.ico and
+    // public/icon-*.png belong to the public newsletter archive pages, not to the product.
+    repo: 'newsletter',
     files: {
-      'crossocial-mark.svg': 'svg',
-      'crossocial-apple-touch-icon.png': 'square',
-      'crossocial-favicon.ico': 'ico',
+      'public/brand/crossocial-mark.svg': 'svg',
+      'public/brand/crossocial-apple-touch-icon.png': 'square',
+      'public/brand/crossocial-favicon.ico': 'ico',
+      'app/icon.svg': 'svg',
+      'app/apple-icon.png': 'square',
     },
   },
   care: {
