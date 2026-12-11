@@ -11,12 +11,12 @@
       <stop offset="1" stop-color="#4433FF"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke-width="9" stroke-linecap="round">
+  <g fill="none" stroke-width="15" stroke-linecap="round">
     <path d="M18 80 C 44 74, 54 28, 82 20" stroke="url(#warm)"/>
     <path d="M18 20 C 44 26, 54 72, 82 80" stroke="url(#cool)"/>
   </g>
-  <circle cx="18" cy="80" r="13" fill="#FF7A4D"/>
-  <circle cx="82" cy="20" r="13" fill="#FF7A4D"/>
-  <circle cx="18" cy="20" r="13" fill="#4433FF"/>
-  <circle cx="82" cy="80" r="13" fill="#4433FF"/>
+  <circle cx="18" cy="80" r="15" fill="#FF7A4D"/>
+  <circle cx="82" cy="20" r="15" fill="#FF7A4D"/>
+  <circle cx="18" cy="20" r="15" fill="#4433FF"/>
+  <circle cx="82" cy="80" r="15" fill="#4433FF"/>
 </svg>

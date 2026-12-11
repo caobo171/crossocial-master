@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 -10 109 109">
+  <defs>
+    <linearGradient id="warm-seo" gradientUnits="userSpaceOnUse" x1="18" y1="80" x2="82" y2="20">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="0.5" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="cool-seo" gradientUnits="userSpaceOnUse" x1="18" y1="20" x2="82" y2="80">
+      <stop offset="0" stop-color="#4433FF"/>
+      <stop offset="0.5" stop-color="#7B3FF0"/>
+      <stop offset="1" stop-color="#4433FF"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="15" stroke-linecap="round">
+    <path d="M18 80 C 44 74, 54 28, 82 20" stroke="url(#warm-seo)"/>
+    <path d="M18 20 C 44 26, 54 72, 82 80" stroke="url(#cool-seo)"/>
+  </g>
+  <circle cx="18" cy="80" r="15" fill="#10B981"/>
+  <circle cx="18" cy="20" r="15" fill="#4433FF"/>
+  <circle cx="82" cy="80" r="15" fill="#4433FF"/>
+  <circle cx="82" cy="20" r="26" fill="#10B981"/>
+  <g transform="translate(63.40 1.40) scale(1.55)"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 15 L 20 20" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

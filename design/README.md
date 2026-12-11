@@ -62,19 +62,19 @@ toolbar icons, `red` for destructive. Inputs: 40px, 8px radius,
 
 ## The brand block and switcher
 
-Every product shows the same lockup in the same place and size: the X mark
+Every product shows the same lockup in the same place and size: its mark
 at 30px, "Crossocial" at 16px / 800, and under it the product name at 11.5px
-in `--ink-500`. The product names are the `label`s in `products.json`
-(Social, SEO, Email, Newsletter, Care). No product draws its own logo in the
-app shell; former names (OpenSEO, Plunk, MailCheap, Chat Crossocial) stay
+in `--ink-500`. The mark is the product's own (see "App icons" below), served
+as `/brand/crossocial-mark.svg` in each app. The product names are the
+`label`s in `products.json` (Social, SEO, Email, Newsletter, Care). Former names (OpenSEO, Plunk, MailCheap, Chat Crossocial) stay
 only where a public site or legal text needs them.
 
 Clicking the lockup opens the switcher: every product with its one-liner,
 the current one checked, Care tagged "Add-on". Items are plain links to each
 product's URL; signing in is each product's own business.
 
-Favicon and touch icon: the mark (`brand/crossocial-mark.svg`, and PNGs made
-from it) in every product, so browser tabs read as one family too.
+Favicon and touch icon: the product's own icon, so each browser tab says which
+product it is while the shared X shape keeps them one family.
 
 ## Where each app keeps its copy
 
@@ -88,7 +88,30 @@ from it) in every product, so browser tabs read as one family too.
 
 ## Icons
 
-`brand/icons/` holds the favicon set every app serves (`favicon.ico` with 16/32/48, and PNGs at 16-512), resized from
-`social/apps/web/public/brand/crossocial-square-512.png`. `brand/crossocial-mark-1024.png` is the transparent mark at
+`brand/icons/` holds the favicon set every app serves (`favicon.ico` with 16/32/48, and PNGs at 16-512), built from
+`brand/crossocial-mark.svg` by `node design/scripts/build-icons.mjs` (it loads `sharp` from `../email`). `brand/crossocial-mark-1024.png` is the transparent mark at
 1024px, used where an app shows a logo image (Email's `assets/logo.png`, SEO's `transparent-logo.png`). Apps keep their
 own file names, so replacing an icon means copying over the old file, not editing links.
+
+## App icons
+
+`brand/apps/<id>/` gives each product its own icon, built by the same script as the suite icons. It is the
+suite mark with two changes: the warm curve takes the product's colour, and the top-right node (radius 26, against
+15 for the others) carries a white signal for the product. The cool iris curve never changes.
+
+| App | Signal | Warm colour |
+|---|---|---|
+| social | heart | `#FF7A4D` / `#FF4F6D` |
+| seo | magnifier | `#10B981` / `#34D399` |
+| email | envelope | `#0EA5E9` / `#38BDF8` |
+| newsletter | page | `#F59E0B` / `#FBBF24` |
+| care | chat bubble | `#EC4899` / `#F472B6` |
+
+Each folder has `mark.svg` (transparent), `icon.svg` (white rounded tile), `icon-{16..1024}.png` and
+`favicon.ico`; `brand/apps/preview.png` shows the set. The plain suite mark (`brand/crossocial-mark.svg`) is for
+places that speak for the whole suite, such as crossocial.com.
+
+`node design/scripts/apply-app-icons.mjs` copies each product's icon into its repository, over the files that app
+already serves (brand mark, favicons, touch icons, logo PNGs), keeping each file's name and size; `--dry-run` lists
+them first. Wordmark lockups (Social's `crossocial-horizontal.png`, Care's `brand-assets/logo*.svg`) are not
+touched. After changing an icon: `build-icons.mjs`, then `apply-app-icons.mjs`, then commit in each product repo.
